@@ -9,7 +9,7 @@ services:
   - type: web
     name: pdf-master-api
     runtime: docker
-    plan: starter
+    plan: 0.5c-512mb
     region: oregon
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
@@ -60,7 +60,7 @@ services:
   - type: worker
     name: pdf-master-worker
     runtime: docker
-    plan: starter
+    plan: 0.5c-512mb
     region: oregon
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend

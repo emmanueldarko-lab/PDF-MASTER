@@ -296,10 +296,10 @@ Dockerfile installs `tesseract-ocr` + `tesseract-ocr-eng`, so the same tests run
 ```
 cd frontend && npm run build
 dist/index.html                   0.89 kB | gzip:  0.48 kB
-dist/assets/index-CM3Br5NP.css   60.29 kB | gzip: 10.03 kB
-dist/assets/icons-B-FtNwue.js    24.49 kB | gzip:  4.81 kB
+dist/assets/index-CvQYoFtE.css   60.72 kB | gzip: 10.17 kB
+dist/assets/icons-Mkx9yg_L.js    24.87 kB | gzip:  4.88 kB
 dist/assets/react-Br3go-eD.js   165.00 kB | gzip: 53.95 kB
-dist/assets/index-skVECn5p.js   237.43 kB | gzip: 67.68 kB
+dist/assets/index-CK9CKWhF.js   238.31 kB | gzip: 67.99 kB
 ```
 
 TypeScript compiles with `tsc --noEmit` as part of the build (0 errors).
@@ -333,11 +333,11 @@ Hard budget: **490 MB** combined deployment footprint. Development-only director
 
 | Artifact | Measured size |
 |----------|---------------|
-| Frontend production build (`frontend/dist`, 7 files) | 488,695 bytes = 0.49 MB (0.47 MiB); ~137 kB gzipped |
+| Frontend production build (`frontend/dist`, 7 files) | 490,389 bytes = 0.49 MB (0.47 MiB); ~137 kB gzipped |
 | Backend production-only venv (Python 3.11.9, `requirements.txt`, Windows x64) | 225,789,543 bytes = 215.3 MiB apparent (236 MiB on disk), **including** pip (14.4 MB) and setuptools (6.0 MB) |
 | Backend runtime packages + console scripts (same venv, excluding pip/setuptools) | 205,369,977 bytes = 195.9 MiB (205.4 MB) |
 | Backend application code (`app/`, `alembic/`, `alembic.ini`, `requirements.txt`) | 186,399 bytes = 0.18 MiB |
-| **Combined measured payload** (runtime packages + app code + frontend dist, excluding pip/setuptools and the Python interpreter) | **206,045,071 bytes = 196.5 MiB (206.0 MB)** |
+| **Combined measured payload** (runtime packages + app code + frontend dist, excluding pip/setuptools and the Python interpreter) | **206,046,765 bytes = 196.5 MiB (206.0 MB)** |
 
 Largest runtime packages in the production venv (apparent size): PyMuPDF 54 MB, SQLAlchemy 21 MB, Pillow 16 MB,
 pycryptodome 12 MB, lxml 10 MB, reportlab 9 MB, psycopg-binary libs 7 MB, pydantic-core 6 MB, wcwidth 6 MB,
@@ -370,6 +370,8 @@ fidelity than pdf2docx.
    baked in at build time, so set it before the first deploy or redeploy after changing it.
 3. Deploy. Optionally set `VITE_BILLING_URL` or `VITE_SALES_EMAIL`.
 4. From the command line instead: `cd frontend && npx vercel@latest deploy --prod` (after `npx vercel@latest login`).
+5. If a production build is made without `VITE_API_URL`, the app shows a **"Backend not configured"** banner at
+   the top of every page (sign-in and conversions would otherwise fail silently against the SPA rewrite).
 
 > The backend cannot run on Vercel serverless functions: uploads are capped at 4.5 MB per request, the unzipped
 > function bundle is limited to 250 MB, there is no Tesseract binary and the filesystem is ephemeral. Deploy the
@@ -403,6 +405,9 @@ The repository ships two Blueprints. Render reads `render.yaml` from the reposit
    migrations.
 4. S3-compatible storage options: AWS S3, Cloudflare R2, MinIO, Backblaze B2 — any endpoint supported by the
    `minio` client. The bucket is created automatically if missing and credentials allow it.
+5. Both services request the `0.5c-512mb` plan, Render's current ID for its entry paid instance (the older
+   `starter` name is no longer in the Blueprint spec). Raise it in `render.production.yaml` if you need more
+   CPU or RAM — note that a service with an attached disk cannot be scaled horizontally.
 
 ### Docker Compose (local full stack)
 

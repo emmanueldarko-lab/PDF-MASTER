@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
+import { BackendNotice } from "./components/BackendNotice";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { AuthLayout } from "./layouts/AuthLayout";
@@ -22,6 +23,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <BackendNotice />
         <ScrollToTop />
         <Routes>
           <Route element={<MainLayout />}>
