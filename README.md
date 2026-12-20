@@ -362,11 +362,18 @@ fidelity than pdf2docx.
 
 ### Frontend → Vercel
 
-1. Import the repository in Vercel and set the project root to `frontend/`.
-2. Framework preset: Vite. Build command `npm run build`, output directory `dist` (`vercel.json` already contains
-   SPA rewrites to `/index.html` and long-lived cache headers for `/assets`).
-3. Environment variable: `VITE_API_URL=https://<your-render-service>.onrender.com`.
-4. Deploy. Optionally set `VITE_BILLING_URL` or `VITE_SALES_EMAIL`.
+1. In Vercel choose **Add New → Project** and import the `PDF-MASTER` repository. Leave **Root Directory** empty:
+   the root `vercel.json` runs `npm ci` / `npm run build` inside `frontend/` and publishes `frontend/dist`
+   (SPA rewrites to `/index.html` and long-lived cache headers for `/assets` are included). If you prefer to set
+   the Root Directory to `frontend/`, that works too — `frontend/vercel.json` holds the same settings.
+2. Environment variable: `VITE_API_URL=https://<your-render-service>.onrender.com` (no trailing slash). This is
+   baked in at build time, so set it before the first deploy or redeploy after changing it.
+3. Deploy. Optionally set `VITE_BILLING_URL` or `VITE_SALES_EMAIL`.
+4. From the command line instead: `cd frontend && npx vercel@latest deploy --prod` (after `npx vercel@latest login`).
+
+> The backend cannot run on Vercel serverless functions: uploads are capped at 4.5 MB per request, the unzipped
+> function bundle is limited to 250 MB, there is no Tesseract binary and the filesystem is ephemeral. Deploy the
+> backend on a container host (Render blueprint below) and point `VITE_API_URL` at it.
 
 ### Backend → Render
 
