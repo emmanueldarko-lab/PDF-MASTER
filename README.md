@@ -360,6 +360,21 @@ fidelity than pdf2docx.
 
 ## 8. Deployment
 
+### Live deployment (this repository)
+
+| Component | URL | Where |
+|-----------|-----|-------|
+| Frontend | https://pdf-master-nine-psi.vercel.app | Vercel project `pdf-master` (team `emmanueldarko1181-8923s-projects`), linked to `emmanueldarko-lab/PDF-MASTER` `main`; `VITE_API_URL` points at the API; pushes to `main` auto-deploy |
+| API | https://pdf-master-emmanueldarko.onrender.com | Render Docker web service (`srv-dck669ifngtc73fqlrh0`), `USE_CELERY=false`, Tesseract available (`ocr: available`) |
+
+**Free-plan caveat.** The Render service runs on the free instance type (the workspace has no payment method,
+and disks require a paid plan), so it has **no persistent disk**: SQLite (`/app/var/pdfmaster.db`) and uploads
+(`/data/storage`) live in the container filesystem and are wiped on every deploy, restart or spin-down. The
+service also sleeps after 15 minutes idle, so the first request after that takes ~30–60 s. To make data durable:
+add a card at https://dashboard.render.com/billing, change the instance type to `0.5c-512mb`, attach a 1 GB
+disk at `/data`, and set `DATABASE_URL=sqlite:////data/pdfmaster.db` (or simply apply `render.yaml` as a
+Blueprint, which provisions exactly that).
+
 ### Frontend → Vercel
 
 1. In Vercel choose **Add New → Project** and import the `PDF-MASTER` repository. Leave **Root Directory** empty:

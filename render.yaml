@@ -10,6 +10,8 @@
 #
 # Notes
 # - A persistent disk requires a paid instance type; Render uses its default 0.5c-512mb plan.
+# - No payment method? Remove the `disk:` block and set `plan: free`. The app still starts (SQLite in
+#   /app/var, uploads in /data/storage), but all data is lost on each deploy, restart or spin-down.
 # - Processing runs inline in the web service (USE_CELERY=false). The conversion timeout is 180 s
 #   and the service handles one conversion at a time per instance, which is fine for low traffic.
 # - For the full production topology (Postgres + Redis + Celery worker + S3) see
