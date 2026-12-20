@@ -9,8 +9,8 @@
 set -e
 
 if [ "$(id -u)" = "0" ]; then
-    mkdir -p /data/storage
-    chown -R appuser:appuser /data 2>/dev/null || true
+    mkdir -p /data/storage /app/var
+    chown -R appuser:appuser /data /app/var 2>/dev/null || true
     exec python -c 'import os, sys; os.setgroups([10001]); os.setgid(10001); os.setuid(10001); os.environ["HOME"] = "/home/appuser"; os.execvp(sys.argv[1], sys.argv[1:])' "$@"
 fi
 

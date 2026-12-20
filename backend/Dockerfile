@@ -43,7 +43,7 @@ COPY --chown=appuser:appuser alembic.ini ./
 COPY --chown=appuser:appuser alembic ./alembic
 COPY --chown=appuser:appuser app ./app
 
-RUN mkdir -p /data/storage && chown -R appuser:appuser /data
+RUN mkdir -p /data/storage /app/var && chown -R appuser:appuser /data /app/var
 
 # The entrypoint runs as root just long enough to chown a freshly mounted persistent disk to
 # appuser, then drops privileges (see docker-entrypoint.sh). Do not add USER appuser here.
