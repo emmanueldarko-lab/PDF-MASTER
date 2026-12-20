@@ -24,7 +24,7 @@ export function BackendNotice() {
           , so sign-in and file conversion cannot reach the API. Set it to your backend origin
           (for example{" "}
           <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[0.85em]">
-            https://pdf-master-api.onrender.com
+            https://your-service.onrender.com
           </code>
           ) in your hosting provider&apos;s environment variables and redeploy.
         </p>

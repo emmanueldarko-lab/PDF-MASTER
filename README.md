@@ -384,7 +384,10 @@ The repository ships two Blueprints. Render reads `render.yaml` from the reposit
 **Single service + persistent disk (`render.yaml` — default, recommended for small deployments)**
 
 1. In Render choose **New + → Blueprint** and select this repository. Render reads `render.yaml` and proposes one
-   Docker web service, `pdf-master-api`, with a 1 GB persistent disk mounted at `/data`.
+   Docker web service, `pdf-master-emmanueldarko`, with a 1 GB persistent disk mounted at `/data`. Its URL is
+   therefore `https://pdf-master-emmanueldarko.onrender.com`. (Render service names are unique across all
+   accounts — `pdf-master-api` was already taken, so change the `name:` in `render.yaml` if you fork this and
+   yours is taken too.)
 2. When prompted, enter `CORS_ORIGINS` = your Vercel URL (e.g. `https://pdf-master.vercel.app`). `SECRET_KEY` is
    generated automatically. `CORS_ORIGIN_REGEX` already allows every `*.vercel.app` origin.
 3. Apply. The container runs `alembic upgrade head` and keeps the SQLite database (`/data/pdfmaster.db`) and

@@ -16,7 +16,7 @@
 #   render.production.yaml (copy it to render.yaml to apply it as a Blueprint).
 services:
   - type: web
-    name: pdf-master-api
+    name: pdf-master-emmanueldarko
     runtime: docker
     region: oregon
     dockerfilePath: ./backend/Dockerfile
