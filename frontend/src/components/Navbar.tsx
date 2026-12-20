@@ -17,6 +17,7 @@ const NAV_LINKS = [
   { to: "/", label: "Home", end: true },
   { to: "/tools", label: "All Tools" },
   { to: "/pricing", label: "Pricing" },
+  { to: "/about", label: "About" },
 ];
 
 export function Navbar() {

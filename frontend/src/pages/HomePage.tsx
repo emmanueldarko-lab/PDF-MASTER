@@ -9,6 +9,7 @@ import {
   FileText,
   LayoutGrid,
   LockKeyhole,
+  MapPin,
   MousePointerClick,
   Server,
   Settings2,
@@ -24,6 +25,7 @@ import { ToolCard } from "../components/ToolCard";
 import { useServerInfo } from "../hooks/useServerInfo";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { TOOL_CATEGORIES, TOOL_CONFIGS, type ToolCategory } from "../utils/tools";
+import { COMPANY } from "../utils/company";
 import { cn, formatBytes } from "../utils/format";
 
 const HOME_FAQS: FaqItem[] = [
@@ -506,6 +508,51 @@ export function HomePage() {
                   <CheckCircle2 size={14} className="text-emerald-300" /> HTTPS in transit
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Founder & company */}
+      <section id="company" className="border-t border-slate-200/70 bg-slate-50 py-16 sm:py-20 lg:py-24">
+        <div className="container-page grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div className="relative mx-auto w-full max-w-sm overflow-hidden rounded-[2rem] border border-slate-200 bg-white p-8 text-center shadow-xl shadow-slate-900/5">
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-br from-brand-600 to-indigo-700" />
+            <div className="relative mx-auto mt-8 grid h-24 w-24 place-items-center rounded-full border-4 border-white bg-gradient-to-br from-brand-500 to-brand-700 font-display text-3xl font-extrabold text-white shadow-lg">
+              {COMPANY.ceoInitials}
+            </div>
+            <h3 className="mt-5 font-display text-xl font-bold text-slate-900">{COMPANY.ceoName}</h3>
+            <p className="mt-1 text-sm font-semibold text-brand-700">
+              {COMPANY.ceoRole}, {COMPANY.name} ({COMPANY.shortName})
+            </p>
+            <p className="mt-4 text-sm leading-6 text-slate-600">
+              Final-year Information Technology student at {COMPANY.university}, {COMPANY.location}.
+            </p>
+            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-slate-600">
+              <MapPin size={13} className="text-brand-600" /> {COMPANY.location}
+            </div>
+          </div>
+
+          <div>
+            <span className="eyebrow">Behind the platform</span>
+            <h2 className="section-title mt-4">
+              Built by {COMPANY.name}
+            </h2>
+            <p className="section-subtitle">
+              {COMPANY.product} is a product of {COMPANY.name} — {COMPANY.shortName} for short — founded and led by{" "}
+              {COMPANY.ceoName}. {COMPANY.ceoBio}
+            </p>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              Every tool performs real server-side processing, files are removed automatically after 24 hours, and
+              the core tools stay free to use.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link to="/about" className="btn-primary">
+                More about {COMPANY.shortName} <ArrowRight size={16} />
+              </Link>
+              <Link to="/tools" className="btn-secondary">
+                Explore the tools
+              </Link>
             </div>
           </div>
         </div>

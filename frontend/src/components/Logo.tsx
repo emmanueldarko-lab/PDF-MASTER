@@ -10,7 +10,7 @@ interface LogoProps {
 
 export function Logo({ variant = "dark", className, showText = true }: LogoProps) {
   return (
-    <Link to="/" className={cn("group inline-flex items-center gap-2.5", className)} aria-label="PDF MASTER home">
+    <Link to="/" className={cn("group inline-flex items-center gap-2.5", className)} aria-label="PDF MASTER by Emmanet home">
       <span className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-md shadow-brand-600/25 transition-transform duration-200 group-hover:scale-105">
         <span className="absolute -right-3 -top-3 h-7 w-7 rounded-full bg-white/15" />
         <FileText size={21} strokeWidth={2.4} className="relative" />

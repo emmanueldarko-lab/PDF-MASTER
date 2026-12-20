@@ -21,9 +21,11 @@ export function PrivacyPage() {
         <div className="container-page max-w-3xl">
           <div className="prose-legal">
             <p>
-              PDF MASTER (“PDF MASTER”, “we”, “us” or “our”) provides online PDF conversion and document management
-              tools. This Privacy Policy explains what information we collect, how we use it, how long we keep it and
-              the choices you have. We designed the service to collect as little personal information as possible.
+              PDF MASTER (“PDF MASTER”, “we”, “us” or “our”) is a product of Emmanuel Darko Programs (“Emmanet”),
+              founded and led by Emmanuel Darko in Accra, Ghana. Emmanet provides the online PDF conversion and
+              document management tools. This Privacy Policy explains what information we collect, how we use it,
+              how long we keep it and the choices you have. We designed the service to collect as little personal
+              information as possible.
             </p>
 
             <h2>1. Information we collect</h2>
@@ -140,9 +142,9 @@ export function PrivacyPage() {
 
             <h2>12. Contact</h2>
             <p>
-              Questions about this policy or your data? Contact the PDF MASTER site administrator using the contact
-              details published on the website where you accessed the service. Please include enough information for
-              us to identify your account and understand your request.
+              Questions about this policy or your data? Contact Emmanuel Darko Programs (Emmanet), the operator of
+              PDF MASTER, using the contact details published on the website where you accessed the service. Please
+              include enough information for us to identify your account and understand your request.
             </p>
           </div>
 

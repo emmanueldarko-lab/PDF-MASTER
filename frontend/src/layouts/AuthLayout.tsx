@@ -28,7 +28,8 @@ export function AuthLayout() {
             Everything you need to work with PDF documents.
           </h1>
           <p className="mt-4 text-base leading-7 text-brand-100/80">
-            Join thousands of people who convert, compress, organize and secure their documents with PDF MASTER.
+            Join thousands of people who convert, compress, organize and secure their documents with PDF MASTER, a
+            product of Emmanuel Darko Programs (Emmanet).
           </p>
 
           <div className="mt-10 space-y-5">

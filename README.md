@@ -3,6 +3,10 @@
 A full-stack PDF conversion and document-management platform: twelve real server-side PDF tools, anonymous or
 account-based usage, conversion history, a user dashboard, subscription plans and 24-hour automatic file cleanup.
 
+**PDF MASTER is a product of Emmanuel Darko Programs (Emmanet), founded and led by Emmanuel Darko** — a
+final-year Information Technology (IT) student at Pentecost University, Accra, Ghana. See the `/about` page in
+the app for the company and founder profile.
+
 - **Frontend:** React 18 + TypeScript + Vite + Tailwind CSS + React Router + Lucide icons (`frontend/`)
 - **Backend:** Python 3.11+ / FastAPI + SQLAlchemy 2 + Alembic + Pydantic v2 (`backend/`)
 - **Data:** PostgreSQL (SQLite for local dev/tests), Redis + Celery (optional), local disk or any S3-compatible bucket
@@ -32,10 +36,10 @@ account-based usage, conversion history, a user dashboard, subscription plans an
 Every tool page has drag-and-drop upload (with multi-file ordering where relevant), per-tool options, upload and
 processing progress, result highlights, download, error messages and FAQ content.
 
-### Pages (22 routes)
+### Pages (23 routes)
 
 `/` homepage, `/tools` all tools, 12 tool pages (`/tools/<slug>`), `/login`, `/register`, `/dashboard`,
-`/history`, `/settings`, `/pricing`, `/privacy`, `/terms`, and a catch-all 404 page. Dashboard, history and
+`/history`, `/settings`, `/pricing`, `/about`, `/privacy`, `/terms`, and a catch-all 404 page. Dashboard, history and
 settings are protected routes.
 
 ### Platform behaviour
@@ -295,11 +299,11 @@ Dockerfile installs `tesseract-ocr` + `tesseract-ocr-eng`, so the same tests run
 
 ```
 cd frontend && npm run build
-dist/index.html                   0.89 kB | gzip:  0.48 kB
-dist/assets/index-CvQYoFtE.css   60.72 kB | gzip: 10.17 kB
-dist/assets/icons-Mkx9yg_L.js    24.87 kB | gzip:  4.88 kB
+dist/index.html                   1.03 kB | gzip:  0.53 kB
+dist/assets/index-jVfknUAm.css   61.21 kB | gzip: 10.23 kB
+dist/assets/icons-BjAPvTt0.js    26.57 kB | gzip:  5.21 kB
 dist/assets/react-Br3go-eD.js   165.00 kB | gzip: 53.95 kB
-dist/assets/index-CK9CKWhF.js   238.31 kB | gzip: 67.99 kB
+dist/assets/index--HmnBD8A.js   245.86 kB | gzip: 69.69 kB
 ```
 
 TypeScript compiles with `tsc --noEmit` as part of the build (0 errors).
@@ -333,11 +337,11 @@ Hard budget: **490 MB** combined deployment footprint. Development-only director
 
 | Artifact | Measured size |
 |----------|---------------|
-| Frontend production build (`frontend/dist`, 7 files) | 490,389 bytes = 0.49 MB (0.47 MiB); ~137 kB gzipped |
+| Frontend production build (`frontend/dist`, 7 files) | 500,261 bytes = 0.50 MB (0.48 MiB); ~140 kB gzipped |
 | Backend production-only venv (Python 3.11.9, `requirements.txt`, Windows x64) | 225,789,543 bytes = 215.3 MiB apparent (236 MiB on disk), **including** pip (14.4 MB) and setuptools (6.0 MB) |
 | Backend runtime packages + console scripts (same venv, excluding pip/setuptools) | 205,369,977 bytes = 195.9 MiB (205.4 MB) |
 | Backend application code (`app/`, `alembic/`, `alembic.ini`, `requirements.txt`) | 186,399 bytes = 0.18 MiB |
-| **Combined measured payload** (runtime packages + app code + frontend dist, excluding pip/setuptools and the Python interpreter) | **206,046,765 bytes = 196.5 MiB (206.0 MB)** |
+| **Combined measured payload** (runtime packages + app code + frontend dist, excluding pip/setuptools and the Python interpreter) | **206,056,637 bytes = 196.5 MiB (206.1 MB)** |
 
 Largest runtime packages in the production venv (apparent size): PyMuPDF 54 MB, SQLAlchemy 21 MB, Pillow 16 MB,
 pycryptodome 12 MB, lxml 10 MB, reportlab 9 MB, psycopg-binary libs 7 MB, pydantic-core 6 MB, wcwidth 6 MB,

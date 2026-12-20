@@ -62,13 +62,14 @@ def create_app() -> FastAPI:
         version=settings.app_version,
         description=(
             "Professional PDF conversion and document management API. "
-            "Supports text, Word, Excel, PowerPoint, image, OCR, compression, merge, split, rotation and security tools."
+            "Supports text, Word, Excel, PowerPoint, image, OCR, compression, merge, split, rotation and security tools. "
+            "PDF MASTER is a product of Emmanuel Darko Programs (Emmanet), founded and led by Emmanuel Darko."
         ),
         docs_url="/docs",
         redoc_url="/redoc",
         openapi_url="/openapi.json",
         lifespan=lifespan,
-        contact={"name": "PDF MASTER", "url": settings.frontend_url},
+        contact={"name": "Emmanuel Darko Programs (Emmanet)", "url": settings.frontend_url},
         license_info={"name": "Proprietary"},
     )
 

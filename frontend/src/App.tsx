@@ -6,6 +6,7 @@ import { ScrollToTop } from "./components/ScrollToTop";
 import { AuthLayout } from "./layouts/AuthLayout";
 import { DashboardLayout } from "./layouts/DashboardLayout";
 import { MainLayout } from "./layouts/MainLayout";
+import { AboutPage } from "./pages/AboutPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { HistoryPage } from "./pages/HistoryPage";
 import { HomePage } from "./pages/HomePage";
@@ -31,6 +32,7 @@ export default function App() {
             <Route path="/tools" element={<ToolsPage />} />
             <Route path="/tools/:slug" element={<ToolPage />} />
             <Route path="/pricing" element={<PricingPage />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />
             <Route path="*" element={<NotFoundPage />} />

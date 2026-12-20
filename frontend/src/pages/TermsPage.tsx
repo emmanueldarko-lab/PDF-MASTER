@@ -21,9 +21,11 @@ export function TermsPage() {
         <div className="container-page max-w-3xl">
           <div className="prose-legal">
             <p>
-              Welcome to PDF MASTER. These Terms &amp; Conditions (“Terms”) govern your access to and use of the PDF
-              MASTER website, tools and services (together, the “Service”). By using the Service, creating an account
-              or uploading a file, you agree to these Terms. If you do not agree, please do not use the Service.
+              Welcome to PDF MASTER, a service operated by Emmanuel Darko Programs (“Emmanet”), founded and led by
+              Emmanuel Darko in Accra, Ghana. These Terms &amp; Conditions (“Terms”) govern your access to and use of
+              the PDF MASTER website, tools and services (together, the “Service”). By using the Service, creating an
+              account or uploading a file, you agree to these Terms. If you do not agree, please do not use the
+              Service.
             </p>
 
             <h2>1. The Service</h2>
@@ -148,16 +150,16 @@ export function TermsPage() {
 
             <h2>14. Governing law and disputes</h2>
             <p>
-              These Terms are governed by the laws applicable in the jurisdiction where the operator of PDF MASTER is
-              established, without regard to conflict-of-law rules. Any dispute will be subject to the exclusive
-              jurisdiction of the courts located there, unless mandatory consumer protection laws give you the right
-              to bring proceedings in your local courts.
+              These Terms are governed by the laws of the Republic of Ghana, where the operator of PDF MASTER,
+              Emmanuel Darko Programs (Emmanet), is established, without regard to conflict-of-law rules. Any dispute
+              will be subject to the exclusive jurisdiction of the courts located in Ghana, unless mandatory
+              consumer protection laws give you the right to bring proceedings in your local courts.
             </p>
 
             <h2>15. Contact</h2>
             <p>
-              Questions about these Terms? Contact the PDF MASTER site administrator using the contact details
-              published on the website where you accessed the Service.
+              Questions about these Terms? Contact Emmanuel Darko Programs (Emmanet), the operator of PDF MASTER,
+              using the contact details published on the website where you accessed the Service.
             </p>
           </div>
 
