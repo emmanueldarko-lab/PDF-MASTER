@@ -1,0 +1,83 @@
+# Local full-stack environment: PostgreSQL + Redis + API + Celery worker.
+# Copy .env.example to .env and set POSTGRES_PASSWORD and SECRET_KEY before running:
+#   docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pdfmaster}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-pdfmaster}
+    volumes:
+      - pdfmaster_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pdfmaster} -d ${POSTGRES_DB:-pdfmaster}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    volumes:
+      - pdfmaster_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pdfmaster}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-pdfmaster}
+      REDIS_URL: redis://redis:6379/0
+      USE_CELERY: "true"
+      STORAGE_BACKEND: local
+      STORAGE_LOCAL_PATH: /data/storage
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173}
+      AUTO_CREATE_TABLES: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - pdfmaster_storage:/data/storage
+
+  worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    command: ["celery", "-A", "app.workers.celery_app.celery_app", "worker", "--loglevel=info", "--concurrency=2"]
+    env_file: .env
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-pdfmaster}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-pdfmaster}
+      REDIS_URL: redis://redis:6379/0
+      USE_CELERY: "true"
+      STORAGE_BACKEND: local
+      STORAGE_LOCAL_PATH: /data/storage
+      AUTO_CREATE_TABLES: "false"
+    depends_on:
+      api:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    volumes:
+      - pdfmaster_storage:/data/storage
+
+volumes:
+  pdfmaster_db:
+  pdfmaster_redis:
+  pdfmaster_storage:

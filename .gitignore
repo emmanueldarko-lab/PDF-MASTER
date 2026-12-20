@@ -1,0 +1,42 @@
+# Dependencies and build output
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+backend/.venv/
+backend/venv/
+.venv/
+
+# Python caches and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Local data, uploads, databases and logs
+backend/var/
+storage_data/
+data/
+*.db
+*.sqlite3
+*.log
+
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+!frontend/.env.example
+
+# Editors and OS files
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+.DS_Store
+Thumbs.db
