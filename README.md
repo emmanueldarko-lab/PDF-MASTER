@@ -377,8 +377,22 @@ fidelity than pdf2docx.
 
 ### Backend → Render
 
-1. Push the repository to GitHub/GitLab, then in Render choose **Blueprints → New Blueprint Instance** and select
-   `render.yaml`. It defines:
+The repository ships two Blueprints. Render reads `render.yaml` from the repository root.
+
+**Single service + persistent disk (`render.yaml` — default, recommended for small deployments)**
+
+1. In Render choose **New + → Blueprint** and select this repository. Render reads `render.yaml` and proposes one
+   Docker web service, `pdf-master-api`, with a 1 GB persistent disk mounted at `/data`.
+2. When prompted, enter `CORS_ORIGINS` = your Vercel URL (e.g. `https://pdf-master.vercel.app`). `SECRET_KEY` is
+   generated automatically. `CORS_ORIGIN_REGEX` already allows every `*.vercel.app` origin.
+3. Apply. The container runs `alembic upgrade head` and keeps the SQLite database (`/data/pdfmaster.db`) and
+   uploaded/result files (`/data/storage`) on the disk. Processing is inline (`USE_CELERY=false`), so no Postgres,
+   Redis or S3 bucket is needed.
+4. A persistent disk requires a paid instance type; Render uses its default `0.5c-512mb` plan.
+
+**Full production topology (`render.production.yaml`)**
+
+1. Copy `render.production.yaml` over `render.yaml`, push, then create the Blueprint. It defines:
    - `pdf-master-api` (Docker web service, health check `/health`, `STORAGE_BACKEND=s3`, `USE_CELERY=true`);
    - `pdf-master-worker` (same image, Celery worker command).
 2. Provide the values marked `sync: false` in the Render dashboard:

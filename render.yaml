@@ -1,102 +1,58 @@
-# Render Blueprint for PDF MASTER (Docker web service + Celery worker).
-# External services you must provide (values are marked sync: false):
-#   - PostgreSQL connection string  -> DATABASE_URL
-#   - Redis / Key Value URL         -> REDIS_URL
-#   - S3-compatible bucket          -> S3_ENDPOINT, S3_ACCESS_KEY, S3_SECRET_KEY, S3_BUCKET, S3_REGION
-#   - Vercel frontend origin        -> CORS_ORIGINS, FRONTEND_URL
-# Apply with: Render Dashboard -> Blueprints -> New Blueprint Instance -> select this repository.
+# Render Blueprint for PDF MASTER — single-service deployment (recommended default).
+#
+# One Docker web service with a persistent disk at /data that holds the SQLite database and all
+# uploaded/result files. No external Postgres, Redis or S3 bucket is required.
+#
+# Apply: Render Dashboard -> New + -> Blueprint -> select this repository -> Apply.
+# During creation Render prompts for CORS_ORIGINS: enter your Vercel URL, e.g.
+#   https://pdf-master.vercel.app
+# (CORS_ORIGIN_REGEX already allows every *.vercel.app origin, including preview deployments.)
+#
+# Notes
+# - A persistent disk requires a paid instance type; Render uses its default 0.5c-512mb plan.
+# - Processing runs inline in the web service (USE_CELERY=false). The conversion timeout is 180 s
+#   and the service handles one conversion at a time per instance, which is fine for low traffic.
+# - For the full production topology (Postgres + Redis + Celery worker + S3) see
+#   render.production.yaml (copy it to render.yaml to apply it as a Blueprint).
 services:
   - type: web
     name: pdf-master-api
     runtime: docker
-    plan: starter
     region: oregon
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /health
     autoDeploy: true
+    disk:
+      name: pdf-master-data
+      mountPath: /data
+      sizeGB: 1
     envVars:
       - key: ENVIRONMENT
         value: production
       - key: SECRET_KEY
         generateValue: true
       - key: DATABASE_URL
-        sync: false
-      - key: REDIS_URL
-        sync: false
-      - key: USE_CELERY
-        value: "true"
+        value: sqlite:////data/pdfmaster.db
       - key: STORAGE_BACKEND
-        value: s3
-      - key: S3_ENDPOINT
-        sync: false
-      - key: S3_ACCESS_KEY
-        sync: false
-      - key: S3_SECRET_KEY
-        sync: false
-      - key: S3_BUCKET
-        sync: false
-      - key: S3_REGION
-        sync: false
-      - key: S3_SECURE
-        value: "true"
+        value: local
+      - key: STORAGE_LOCAL_PATH
+        value: /data/storage
+      - key: USE_CELERY
+        value: "false"
+      - key: AUTO_CREATE_TABLES
+        value: "false"
       - key: CORS_ORIGINS
         sync: false
       - key: CORS_ORIGIN_REGEX
         value: "https://.*\\.vercel\\.app"
-      - key: FRONTEND_URL
-        sync: false
       - key: MAX_UPLOAD_MB
         value: "50"
       - key: MAX_UPLOAD_MB_LIMIT
         value: "100"
+      - key: MAX_TOTAL_UPLOAD_MB
+        value: "200"
       - key: FILE_RETENTION_HOURS
         value: "24"
-      - key: AUTO_CREATE_TABLES
-        value: "false"
       - key: RATE_LIMIT_PER_MINUTE
         value: "120"
-
-  - type: worker
-    name: pdf-master-worker
-    runtime: docker
-    plan: starter
-    region: oregon
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
-    dockerCommand: celery -A app.workers.celery_app.celery_app worker --loglevel=info --concurrency=2
-    autoDeploy: true
-    envVars:
-      - key: ENVIRONMENT
-        value: production
-      - key: SECRET_KEY
-        fromService:
-          type: web
-          name: pdf-master-api
-          envVarKey: SECRET_KEY
-      - key: DATABASE_URL
-        sync: false
-      - key: REDIS_URL
-        sync: false
-      - key: USE_CELERY
-        value: "true"
-      - key: STORAGE_BACKEND
-        value: s3
-      - key: S3_ENDPOINT
-        sync: false
-      - key: S3_ACCESS_KEY
-        sync: false
-      - key: S3_SECRET_KEY
-        sync: false
-      - key: S3_BUCKET
-        sync: false
-      - key: S3_REGION
-        sync: false
-      - key: S3_SECURE
-        value: "true"
-      - key: MAX_UPLOAD_MB
-        value: "50"
-      - key: FILE_RETENTION_HOURS
-        value: "24"
-      - key: AUTO_CREATE_TABLES
-        value: "false"

@@ -1,0 +1,7 @@
+* text=auto
+# Shell scripts and the Dockerfile must keep LF endings even on Windows checkouts, otherwise
+# `COPY docker-entrypoint.sh` would ship CRLF and fail with "no such file or directory".
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf

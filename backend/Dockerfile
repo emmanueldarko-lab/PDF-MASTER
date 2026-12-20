@@ -45,11 +45,16 @@ COPY --chown=appuser:appuser app ./app
 
 RUN mkdir -p /data/storage && chown -R appuser:appuser /data
 
-USER appuser
+# The entrypoint runs as root just long enough to chown a freshly mounted persistent disk to
+# appuser, then drops privileges (see docker-entrypoint.sh). Do not add USER appuser here.
+COPY --chown=root:root docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod 0755 /usr/local/bin/docker-entrypoint.sh
+
 EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=25s --retries=3 \
     CMD python -c "import os, urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.environ.get('PORT', '8000') + '/health', timeout=4)"
 
 # Migrations run on every web start (idempotent). Workers override CMD and rely on the web service.
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["sh", "-c", "alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1 --proxy-headers --forwarded-allow-ips='*'"]
